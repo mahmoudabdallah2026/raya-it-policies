@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raya IT Policies</title>
+<meta name="theme-color" content="#1F3864">
+<style>
+  :root {
+    --navy: #1F3864;
+    --navy-dark: #152846;
+    --tint: #EEF4FB;
+    --accent: #2474AD;
+    --accent-light: #5B9BD5;
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --white: #FFFFFF;
+    --border: #d7e3f0;
+    --sidebar-w: 300px;
+    --topbar-h: 68px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ---------- Topbar ---------- */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+    background: var(--navy); color: var(--white);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 20px; z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .topbar img { height: 34px; display: block; background: var(--white); border-radius: 4px; padding: 3px 6px; }
+  .topbar__title { font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; }
+  .topbar__subtitle { font-size: .78rem; color: #c7d6ea; margin-top: 1px; }
+  .menu-btn {
+    display: none; margin-left: auto; background: none; border: 1px solid #3f5a86;
+    color: var(--white); border-radius: 6px; width: 38px; height: 38px; font-size: 1.1rem; cursor: pointer;
+  }
+  .print-btn {
+    margin-left: auto; background: var(--accent); color: var(--white); border: none;
+    border-radius: 6px; padding: 8px 14px; font-size: .85rem; font-weight: 600; cursor: pointer;
+  }
+  .print-btn:hover { background: var(--accent-light); }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    position: fixed; top: var(--topbar-h); bottom: 0; left: 0; width: var(--sidebar-w);
+    background: var(--tint); border-right: 1px solid var(--border);
+    overflow-y: auto; z-index: 40; padding: 14px 0 30px;
+  }
+  .nav-filter {
+    margin: 0 14px 10px; padding: 8px 10px; width: calc(100% - 28px);
+    border: 1px solid var(--border); border-radius: 6px; font-size: .85rem; font-family: inherit;
+  }
+  .nav-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; font-size: .85rem; color: var(--text-dark);
+    border-left: 3px solid transparent;
+  }
+  .nav-link:hover { background: #e2ecf8; }
+  .nav-link.active { background: var(--white); border-left-color: var(--navy); color: var(--navy); font-weight: 700; }
+  .nav-num { font-size: .72rem; color: var(--accent); font-weight: 700; min-width: 20px; }
+  .nav-link.active .nav-num { color: var(--navy); }
+
+  /* ---------- Main / hero ---------- */
+  .main { margin-left: var(--sidebar-w); padding-top: var(--topbar-h); }
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: var(--white); padding: 56px 48px; margin-bottom: 8px;
+  }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,155,213,0.35) 0%, rgba(91,155,213,0) 70%);
+  }
+  .hero::before { width: 420px; height: 420px; top: -180px; right: -120px; }
+  .hero::after  { width: 320px; height: 320px; bottom: -160px; left: 10%; }
+  .hero__eyebrow { position: relative; font-size: .8rem; letter-spacing: .12em; color: #9fc1e6; text-transform: uppercase; font-weight: 700; }
+  .hero h1 { position: relative; font-size: 2.3rem; margin: 8px 0 6px; font-weight: 700; }
+  .hero p { position: relative; font-size: 1rem; color: #d7e6f5; max-width: 640px; line-height: 1.5; margin:0; }
+
+  .content { padding: 36px 48px 80px; max-width: 1280px; }
+
+  /* ---------- Policy section ---------- */
+  .policy { padding-top: 18px; margin-bottom: 46px; border-bottom: 1px solid var(--border); scroll-margin-top: calc(var(--topbar-h) + 12px); }
+  .policy:last-child { border-bottom: none; }
+  .policy__index { font-size: .78rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+  .policy__title { font-size: 1.9rem; color: var(--navy); margin: 4px 0 8px; font-weight: 700; }
+  .policy__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; color: var(--text-muted); }
+  .meta-badge strong { color: var(--text-dark); }
+  .policy__divider { border: none; height: 3px; background: var(--navy); margin: 16px 0 24px; border-radius: 2px; }
+
+  .policy__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+  .col-left, .col-right { display: flex; flex-direction: column; gap: 16px; }
+
+  .card-left {
+    background: var(--tint); border-radius: 10px; padding: 18px 22px;
+  }
+  .card-left .card__heading {
+    margin: 0 0 8px; font-size: .92rem; color: var(--navy); text-transform: uppercase;
+    letter-spacing: .04em; font-weight: 700;
+  }
+  .card-left p { margin: 5px 0; font-size: .92rem; line-height: 1.55; color: var(--text-dark); }
+
+  .right-header {
+    background: var(--navy); color: var(--white); font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; font-size: .9rem; padding: 14px 20px; border-radius: 8px;
+  }
+  .right-grid { display: grid; gap: 14px; }
+  .right-grid.right-grid--cols1 { grid-template-columns: 1fr; }
+  .right-grid.right-grid--cols2 { grid-template-columns: 1fr 1fr; }
+  .card-right {
+    background: var(--tint); border: 1.5px solid var(--navy); border-radius: 8px; padding: 14px 18px;
+  }
+  .card-right .card__heading { margin: 0 0 6px; font-size: .88rem; color: var(--navy); font-weight: 700; }
+  .card-right p { margin: 4px 0; font-size: .85rem; line-height: 1.5; color: var(--text-dark); }
+
+  footer.site-footer {
+    margin-left: var(--sidebar-w); padding: 24px 48px 50px; font-size: .78rem; color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 980px) {
+    .policy__grid { grid-template-columns: 1fr; }
+    .right-grid.right-grid--cols2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .sidebar { transform: translateX(-100%); transition: transform .25s ease; box-shadow: 4px 0 20px rgba(0,0,0,.2); }
+    .sidebar.open { transform: translateX(0); }
+    .main, footer.site-footer { margin-left: 0; }
+    .menu-btn { display: inline-block; }
+    .hero { padding: 40px 24px; }
+    .content { padding: 28px 20px 60px; }
+  }
+  @media print {
+    .topbar, .sidebar, .menu-btn, .print-btn { display: none !important; }
+    .main, footer.site-footer { margin-left: 0 !important; padding-top: 0 !important; }
+    .policy { break-inside: avoid; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <img src="data:image/jpeg;base64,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FfUEMUEYjhiZEwdjWNAA9QX2iAIiIDFU09PUx9zqYIpmfqyMDh9RX1BDFBGI4YmRMHY1jQAPUF9ogCIiAEA9oB86AADYDZEQBERAEREAREQGOl9yxegPsWRY6X3LF6A+xZEAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREBjpfcsXoD7FkWOl9yxegPsWRAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAY6X3LF6A+xZERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z" alt="Raya Information Technology">
+    <div>
+      <div class="topbar__title">Raya IT Policies</div>
+      <div class="topbar__subtitle">Raya Information Technology &middot; HR Policy Reference</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+  </div>
+
+  <nav class="sidebar" id="sidebar">
+    <input class="nav-filter" id="navFilter" type="text" placeholder="Filter policies&hellip;">
+    <a href="#slide-1" class="nav-link" data-target="slide-1"><span class="nav-num">01</span><span class="nav-label">Raya Values Program Policy</span></a>
+<a href="#slide-2" class="nav-link" data-target="slide-2"><span class="nav-num">02</span><span class="nav-label">Raya Wall of Fame Policy</span></a>
+<a href="#slide-3" class="nav-link" data-target="slide-3"><span class="nav-num">03</span><span class="nav-label">Rise Graduate Program Policy</span></a>
+<a href="#slide-4" class="nav-link" data-target="slide-4"><span class="nav-num">04</span><span class="nav-label">Speak-Up Policy</span></a>
+<a href="#slide-5" class="nav-link" data-target="slide-5"><span class="nav-num">05</span><span class="nav-label">Code of Business Conduct</span></a>
+<a href="#slide-6" class="nav-link" data-target="slide-6"><span class="nav-num">06</span><span class="nav-label">Attendance &amp; Leave Policy</span></a>
+<a href="#slide-7" class="nav-link" data-target="slide-7"><span class="nav-num">07</span><span class="nav-label">Raya Training Implementation Policy</span></a>
+<a href="#slide-8" class="nav-link" data-target="slide-8"><span class="nav-num">08</span><span class="nav-label">Postgraduate Studies &amp; Executive Education Policy</span></a>
+<a href="#slide-9" class="nav-link" data-target="slide-9"><span class="nav-num">09</span><span class="nav-label">Conflict of Interest Policy</span></a>
+<a href="#slide-10" class="nav-link" data-target="slide-10"><span class="nav-num">10</span><span class="nav-label">Postgraduate Studies &amp; Executive Education Policy</span></a>
+<a href="#slide-11" class="nav-link" data-target="slide-11"><span class="nav-num">11</span><span class="nav-label">Raya Resourcing Policy</span></a>
+<a href="#slide-12" class="nav-link" data-target="slide-12"><span class="nav-num">12</span><span class="nav-label">Travel and Transportation Policy</span></a>
+<a href="#slide-13" class="nav-link" data-target="slide-13"><span class="nav-num">13</span><span class="nav-label">Long-Term Incentive Plan (LTIP) Policy</span></a>
+  </nav>
+
+  <div class="main">
+    <div class="hero">
+      <h1>Raya IT Policies</h1>
+      <p>A consolidated reference of Raya Information Technology HR policies, prepared for CEO onboarding. Each section summarizes purpose, eligibility, process and key terms.</p>
+    </div>
+
+    <div class="content">
+      
+    <section id="slide-1" class="policy">
+      <div class="policy__index">01 / 13</div>
+      <h2 class="policy__title">Raya Values Program Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Portfolio Companies</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Recognize outstanding employees who embody Raya&#x27;s core values, promoting a culture of innovation and sustainable long-term impact across all portfolio companies.</p></div><div class="card-left"><h3 class="card__heading">ELIGIBILITY</h3><p>Permanent employees • 6+ months tenure • Grades C, T &amp; G6–G11</p><p>One quarterly award per year • Nominated by direct manager</p></div><div class="card-left"><h3 class="card__heading">RECOGNITION &amp; REWARD</h3><p>Quarterly: Internal publication &amp; portfolio company recognition</p><p>Annual: Raya Star eligible for RAC Trip — announced at Kick-Off</p></div><div class="card-left"><h3 class="card__heading">SELECTION PROCESS</h3><p>Manager nominates → Portfolio HR selects 4 stars (1 per value) → Published internally</p><p>Annual winner selected by Final Committee — announced at Kick-Off</p></div></div>
+        <div class="col-right">
+          <div class="right-header">THE 4 CORE VALUES</div>
+          <div class="right-grid right-grid--cols2"><div class="card-right"><h4 class="card__heading">Customer Focus</h4><p>Proactively exceeds customer expectations</p><p>Co-creates value to drive loyalty</p><p>Resolves customer challenges proactively</p></div><div class="card-right"><h4 class="card__heading">Teamwork</h4><p>Leverages team strengths for common goals</p><p>Seeks win-win solutions &amp; owns team challenges</p><p>Goes above &amp; beyond to support others</p></div><div class="card-right"><h4 class="card__heading">Excellence</h4><p>Takes initiative &amp; challenges the status quo</p><p>Innovative; delivers quality in all outcomes</p><p>Can-do attitude in demanding situations</p></div><div class="card-right"><h4 class="card__heading">Respect for People</h4><p>Treats all with equity, kindness &amp; courtesy</p><p>Fosters open, trusting &amp; inclusive relationships</p><p>Acknowledges diversity &amp; appreciates others</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-2" class="policy">
+      <div class="policy__index">02 / 13</div>
+      <h2 class="policy__title">Raya Wall of Fame Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Portfolio Companies</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Recognize exceptional senior leaders who drive Raya&#x27;s growth while embodying corporate values. The winner&#x27;s name is permanently engraved on Raya&#x27;s Wall of Fame.</p></div><div class="card-left"><h3 class="card__heading">ELIGIBILITY</h3><p>Permanent employees • Grade 15+ • 4+ years consecutive tenure</p><p>Outstanding PA rating for last 4 years • Nominated via official form</p></div><div class="card-left"><h3 class="card__heading">SELECTION PROCESS</h3><p>RH HR launches → Portfolio HR filters → Manager presents story to committee</p><p>Committee of previous winners votes → Neutral sub-committee selects winner</p></div><div class="card-left"><h3 class="card__heading">RECOGNITION &amp; REWARD</h3><p>Name engraved on Raya’s Wall of Fame • Silver plate at Management Seminar</p><p>Eligible for Raya Achievers Club (RAC) trip of the year</p></div></div>
+        <div class="col-right">
+          <div class="right-header">NOMINATION IMPACT CRITERIA</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Business &amp; Strategic Impact</h4><p>Achieving financial targets • Penetrating new markets</p><p>Launching new products/services • Driving strategic success</p></div><div class="card-right"><h4 class="card__heading">People &amp; Leadership Impact</h4><p>Empowering &amp; developing leaders • Resolving conflict</p><p>Managing with equity &amp; respect • Motivating team spirit</p></div><div class="card-right"><h4 class="card__heading">Organizational Impact</h4><p>Cross-company collaboration • High team engagement (ECHO)</p><p>Demonstrating Raya values • Showing ownership towards Raya</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-3" class="policy">
+      <div class="policy__index">03 / 13</div>
+      <h2 class="policy__title">Rise Graduate Program Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Portfolio Companies</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Build an internal pipeline of high-potential young talent through a structured rotation program, preparing future leaders to fill critical roles across portfolio companies.</p></div><div class="card-left"><h3 class="card__heading">ELIGIBILITY</h3><p>Internal employees (1+ year in current role) or external candidates</p><p>Maximum 2 years of work experience</p></div><div class="card-left"><h3 class="card__heading">COMPENSATION &amp; COMMITMENT</h3><p>All Risers hired at Grade 8 with standardized package</p><p>Promotion to Grade 9 on strong year-end evaluation (4 or 5)</p><p>2-year post-program commitment (declaration form)</p></div><div class="card-left"><h3 class="card__heading">KEY STAKEHOLDERS</h3><p>Rotation Manager: Sets objectives &amp; provides feedback  |  CEO: Quarterly mentor</p><p>Portfolio HR: Sponsor &amp; escalation point  |  Program Manager: End-to-end coordination</p></div></div>
+        <div class="col-right">
+          <div class="right-header">PROGRAM STRUCTURE</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Rotation Design</h4><p>1-year program • 2–4 month rotations (ideal: 3–4)</p><p>Min. 2 rotations outside landing portfolio company</p><p>Mandatory training boot camp at program start</p></div><div class="card-right"><h4 class="card__heading">Development &amp; Mentoring</h4><p>CEO mentor assigned • Quarterly mentoring sessions</p><p>Career Development Plan (CDP) after first rotation</p><p>Bi-weekly check-ins during first 90 days</p></div><div class="card-right"><h4 class="card__heading">Assessment &amp; Graduation</h4><p>Panel review after each rotation (Manager, HR, CEO, CHRO)</p><p>2 consecutive low scores = exclusion from program</p><p>Graduation project presented at program end</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-4" class="policy">
+      <div class="policy__index">04 / 13</div>
+      <h2 class="policy__title">Speak-Up Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Employees, Contractors &amp; Visitors</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Provide a clear framework for raising concerns about harassment, bullying, discrimination, misconduct, or unethical practices — ensuring every concern is heard, investigated fairly, and resolved professionally.</p></div><div class="card-left"><h3 class="card__heading">REPORTING CHANNELS</h3><p>Informal: Raise with immediate manager or department head</p><p>Formal (primary): Rayaspeakup@rayacorp.com → goes directly to CHRO</p><p>Anonymous reporting permitted • Identity fully protected</p></div><div class="card-left"><h3 class="card__heading">TURNAROUND TIMES</h3><p>Minor concerns: Acknowledge 3 days • Investigate 7 days • Decision 3 days</p><p>Harassment/misconduct: Acknowledge 2 days • Investigate 10 days • Decision 5 days</p><p>Fraud/corruption: Acknowledge 5 days • Investigate 15 days • Decision 7 days</p><p>No retaliation • Confidentiality guaranteed • Right to legal resolution</p></div></div>
+        <div class="col-right">
+          <div class="right-header">ESCALATION PROCESS</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Steps 1–3: Internal Resolution</h4><p>Step 1: Raise informally with direct manager</p><p>Step 2: Escalate formally to Department Head</p><p>Step 3: Portfolio Company HR Committee investigates</p><p>For harassment, discrimination or fraud: bypass Steps 1–2, go directly to Step 4</p></div><div class="card-right"><h4 class="card__heading">Steps 4–7: Senior Escalation &amp; Appeals</h4><p>Step 4: Escalation to CHRO &amp; Portfolio Company CEO</p><p>Step 5: Written decision by HR &amp; Legal Affairs</p><p>Step 6: Appeal to Portfolio Company CEO</p><p>Step 7: Final appeal to Holding CHRO or Group CEO</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-5" class="policy">
+      <div class="policy__index">05 / 13</div>
+      <h2 class="policy__title">Code of Business Conduct</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Employees, Contractors &amp; Third Parties</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Establish a clear ethical framework for all business activities across Raya Group — ensuring integrity, transparency, legal compliance, and consistent conduct across all subsidiaries and roles.</p></div><div class="card-left"><h3 class="card__heading">WORKPLACE CONDUCT</h3><p>Zero tolerance for discrimination, harassment &amp; bullying</p><p>Merit-based hiring, promotion &amp; rewards</p><p>Data privacy &amp; confidentiality obligations apply to all (NDA binding)</p></div><div class="card-left"><h3 class="card__heading">REPRESENTING RAYA &amp; VIOLATIONS</h3><p>Only designated spokespersons may speak to media or represent Raya externally</p><p>Social media use must be responsible; no confidential data shared online</p><p>Raya is politically neutral • Company resources must not be used for political purposes</p><p>Violations: Disciplinary action up to termination and legal proceedings</p></div></div>
+        <div class="col-right">
+          <div class="right-header">KEY PRINCIPLES</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Integrity &amp; Anti-Corruption</h4><p>Zero tolerance for bribery, kickbacks &amp; facilitation payments</p><p>Gifts &gt;10,000 EGP require CEO approval • Cash gifts strictly prohibited</p><p>No company funds for political parties or candidates</p></div><div class="card-right"><h4 class="card__heading">Conflicts of Interest</h4><p>Disclose all conflicts in writing to manager &amp; HR</p><p>Moonlighting requires prior CEO written approval</p><p>Family up to 3rd degree kinship cannot share same reporting line</p></div><div class="card-right"><h4 class="card__heading">Financial Integrity &amp; Assets</h4><p>Accurate records • Never falsify documents or omit entries</p><p>Insider trading strictly prohibited</p><p>Protect all company physical &amp; digital assets</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-6" class="policy">
+      <div class="policy__index">06 / 13</div>
+      <h2 class="policy__title">Attendance &amp; Leave Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Permanent Employees</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Define and regulate attendance, vacation entitlements, medical absences, emergency leave, and flexible work arrangements to ensure compliance with labor law while promoting fairness and work-life balance across Raya.</p></div><div class="card-left"><h3 class="card__heading">ANNUAL VACATION</h3><p>New employees: no leave in first 6 months</p><p>Service &lt;10 years: 15 days (yr 1) • 21 days (yr 2+)</p><p>Service ≥10 years or age 50+: 30 days from day one</p><p>Employees of Determination: 45 days annually</p></div><div class="card-left"><h3 class="card__heading">SPECIAL LEAVE</h3><p>Marriage: 3 days (not deducted from annual leave)</p><p>Maternity: 4 months fully paid, up to 3 times during employment</p><p>Paternity: 1 day on child’s birth, up to 3 times</p><p>Compassionate: 3 days for first-degree family bereavement</p><p>Pilgrimage: 1 month after 5 years of service, granted once</p></div><div class="card-left"><h3 class="card__heading">WORKING HOURS &amp; REMOTE WORK</h3><p>Standard shifts: 8–4 PM • 9–5 PM • 10–6 PM</p><p>WFH: up to 5 days/month (max 30 days/year) via Oracle</p><p>WFH counts as official working hours • subject to performance monitoring</p></div></div>
+        <div class="col-right">
+          <div class="right-header">LEAVE TYPES AT A GLANCE</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Medical Absences</h4><p>Sick leave: 7 days/year • certificate required if &gt;2 days</p><p>Hospitalization: Up to 14 days • not deducted from annual leave</p><p>Contagious disease: Up to 3 months • 75% salary (days 1–90), 85% (days 91–180)</p></div><div class="card-right"><h4 class="card__heading">Emergency Absences &amp; Time Off</h4><p>Maximum 7 days/year • deducted from annual leave</p><p>Max 2 consecutive days per request</p><p>Notify manager at least 1 hour before shift starts</p><p>Business travel: Domestic = manager approval • International = CEO approval</p></div><div class="card-right"><h4 class="card__heading">Weekly Days Off &amp; Public Holidays</h4><p>2 weekly days off (fixed or variable) per employee</p><p>Working on day off → 1 replacement day</p><p>Working on public holiday → 2 replacement days</p><p>Follows Central Bank announcements • Jan 1 + Christian holidays observed</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-7" class="policy">
+      <div class="policy__index">07 / 13</div>
+      <h2 class="policy__title">Raya Training Implementation Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Portfolio Companies</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Develop employee skills, knowledge, and experience at all organizational levels to fulfill Raya’s short- and long-term ambitions. Portfolio Company HR is responsible for effective training implementation.</p></div><div class="card-left"><h3 class="card__heading">ELIGIBILITY &amp; SCOPE</h3><p>All permanent employees with 3+ months tenure (or HR Head approval)</p><p>Covers: short programs &amp; accredited certifications (CMA, CFA, PHR, PMP, CCNA, etc.)</p><p>Excludes: corporate programs, executive education &amp; post-graduate studies</p></div><div class="card-left"><h3 class="card__heading">CANCELLATION POLICY</h3><p>2 weeks’ notice required from both manager and employee</p><p>Manager cancels late → manager bears full cost (not employee)</p><p>&lt;50% attendance → employee bears full program cost</p><p>&lt;80% attendance → no certificate of completion issued</p><p>Cancellation policy must be communicated with program announcement</p></div></div>
+        <div class="col-right">
+          <div class="right-header">FINANCIAL DECLARATIONS &amp; PROCESS</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Training Cost Commitment</h4><p>$1,000–1,999: 1-year commitment post-completion</p><p>$2,000–2,999: 2-year commitment post-completion</p><p>$3,000+: 3-year commitment post-completion</p><p>Employee bears 100% of cost if they leave before commitment period</p><p>Cost depreciates equally after 50% of commitment duration passes</p><p>Declaration form must be signed BEFORE program starts</p></div><div class="card-right"><h4 class="card__heading">6-Step Implementation Process</h4><p>Step 1: LNA identifies need → HR contacts providers</p><p>Step 2: HR sends program details to manager (4 weeks prior)</p><p>Step 3: Manager confirms employee attendance (3 weeks prior)</p><p>Step 4: HR sends employee commitment confirmation (2 weeks prior)</p><p>Step 5: Final invitation issued • HR tracks 80% attendance</p><p>Step 6: HR updates Oracle training profile (within 2 weeks of completion)</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-8" class="policy">
+      <div class="policy__index">08 / 13</div>
+      <h2 class="policy__title">Postgraduate Studies &amp; Executive Education Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> April 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Portfolio Companies</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Develop and retain talented Raya employees by formally including postgraduate studies in their Career Development Plans, investing in Raya’s long-term capability.</p></div><div class="card-left"><h3 class="card__heading">TWO FUNDING TRACKS</h3><p>L&amp;D Assistance: Grade 10+ • 1+ year tenure • Raya covers up to 80% of cost</p><p>Talent Catalysts: Identified top talents • Raya covers 100% of cost</p><p>Both tracks: equal cost depreciation after 50% of commitment period</p><p>Declaration form must be signed before program start • Records kept 5 years</p></div><div class="card-left"><h3 class="card__heading">KEY GUIDELINES</h3><p>Only internationally accredited programs accepted (recognized university or professional body)</p><p>Employee commits to work at Raya throughout study duration + declaration period</p><p>Economy class for programs requiring 2+ trips; Raya Travel Policy for single-trip programs</p><p>Employee responsible for program regulations • Raya will not cover institute penalties</p></div></div>
+        <div class="col-right">
+          <div class="right-header">PROGRAM CEILINGS &amp; COMMITMENT PERIODS</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Local MBA / EMBA / DBA</h4><p>L&amp;D Assistance: Up to EGP 250,000</p><p>Talent Catalysts: Up to EGP 250,000</p><p>Commitment: 2 years post-completion</p><p>Agreed providers: Nile University, GUC, ESLSCA</p></div><div class="card-right"><h4 class="card__heading">Local Professional Certifications</h4><p>AUC SCE, JOB Master, Beacon, ITI and similar</p><p>L&amp;D Assistance: Up to EGP 100,000</p><p>Talent Catalysts: Up to EGP 200,000</p><p>Commitment: 2 years post-completion</p></div><div class="card-right"><h4 class="card__heading">International Certifications (CMA, CFA, PMP, CIPD, etc.)</h4><p>L&amp;D &lt;EGP 125K: 2 yrs  |  L&amp;D EGP 125K–250K: 3 yrs</p><p>Talent &lt;EGP 250K: 2 yrs  |  Talent EGP 250K–500K: 3 yrs</p></div><div class="card-right"><h4 class="card__heading">International Executive Programs (IMD, CCL, LBS, etc.)</h4><p>L&amp;D Assistance: Not eligible for international programs</p><p>Talent Catalysts: Up to USD 15,000</p><p>Commitment: 3 years post-completion</p><p>Requires Raya Holding CEO approval for C-Suite track</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-9" class="policy">
+      <div class="policy__index">09 / 13</div>
+      <h2 class="policy__title">Conflict of Interest Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Employees, Contractors &amp; Board Members</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Ensure all employees, contractors, and board members act in Raya’s best interests and avoid situations where personal interests — financial, personal, or relational — could improperly influence professional decisions.</p></div><div class="card-left"><h3 class="card__heading">OWNERSHIP &amp; FINANCIAL INTERESTS</h3><p>Cannot hold &gt;10% ownership in any competitor, supplier, or client of Raya</p><p>Ownership below 10% must still be disclosed if it could influence decisions</p><p>Prior investments must be declared to HR &amp; approved by Investment Department</p><p>Outside employment or board membership requires prior CEO &amp; HR approval</p></div><div class="card-left"><h3 class="card__heading">EMPLOYEE RESPONSIBILITIES</h3><p>Disclose: Report conflicts immediately to manager, HR &amp; Legal</p><p>Certify: Annual certification of conflict disclosure required</p><p>Avoid: Proactively avoid situations that may create conflicts</p><p>Transparency: All dealings must be fair, ethical &amp; aligned with Raya’s values</p></div></div>
+        <div class="col-right">
+          <div class="right-header">RELATIVES, PROHIBITIONS &amp; VIOLATIONS</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Relatives by Degree of Kinship</h4><p>1st Degree: Parents, children, spouse</p><p>2nd Degree: Siblings, grandparents, grandchildren</p><p>3rd Degree: Uncles, aunts, nephews, nieces</p><p>Conflicts involving relatives must be disclosed • Relatives cannot share same reporting line without HR &amp; CEO approval</p></div><div class="card-right"><h4 class="card__heading">Prohibited Activities</h4><p>Accepting bribes, kickbacks, or improper payments</p><p>&gt;5% ownership or material influence in competitors, suppliers, or clients</p><p>Outside employment without prior HR &amp; CEO approval</p><p>Managing or supervising relatives (up to 3rd degree) without HR clearance</p><p>Using insider information or Raya assets for personal benefit</p></div><div class="card-right"><h4 class="card__heading">Management Responsibilities &amp; Violations</h4><p>Review disclosures, assess risks &amp; implement corrective measures (recusal, reassignment, divestment)</p><p>Maintain confidential register of disclosed conflicts • No retaliation for good-faith disclosures</p><p>Violations: Disciplinary action up to termination • Serious breaches referred to legal authorities</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-10" class="policy">
+      <div class="policy__index">10 / 13</div>
+      <h2 class="policy__title">Postgraduate Studies &amp; Executive Education Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> April 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> Permanent Employees (1+ Year of Service)</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Develop and retain talented Raya employees by funding postgraduate studies and executive education as part of formal career development plans, driving Raya&#x27;s long-term success.</p></div><div class="card-left"><h3 class="card__heading">ELIGIBLE PROGRAMMES</h3><p>MBA / EMBA / DBA (local &amp; international)</p><p>Academic Diplomas</p><p>Accredited Professional Certifications (CMA, CFA, PMP, CIPD, CCNA, PHR, etc.)</p><p>Executive Leadership Programmes (IMD, CCL, London Business School)</p></div><div class="card-left"><h3 class="card__heading">GENERAL GUIDELINES</h3><p>Only internationally accredited certifications accepted</p><p>Employee signs a Declaration Form to remain for study duration + commitment period</p><p>Resignation before period ends requires full or partial repayment (depreciation applies after 50% completion)</p><p>Commitment period continues in new LOB if employee is transferred</p><p>Raya does not cover penalties for non-compliance with institute rules</p></div></div>
+        <div class="col-right">
+          <div class="right-header">FUNDING TRACKS &amp; PROGRAMME CEILINGS</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">L&amp;D Assistance vs Talent Catalysts</h4><p>L&amp;D Assistance: Grade 10+ permanent employees — Raya covers up to 80%</p><p>Talent Catalysts: Identified top talents — Raya covers up to 100%</p><p>Both tracks: minimum 1 year of service required</p><p>Depreciation starts after 50% of declaration period is completed</p></div><div class="card-right"><h4 class="card__heading">Funding Ceilings by Programme</h4><p>Local MBA/EMBA/DBA: EGP 250,000 (both tracks) — 2-year commitment</p><p>Local professional qualifications: EGP 100K (L&amp;D) / EGP 200K (TC) — 2 years</p><p>International certifications: up to EGP 250K (L&amp;D) / EGP 500K (TC) — 2-3 years</p><p>International executive programmes: USD 15,000 (Talent Catalysts only) — 3 years</p></div><div class="card-right"><h4 class="card__heading">Approved MBA Providers</h4><p>Nile University — 18 months, blended, MBA/EMBA dual degree</p><p>GUC — 24-30 months, face-to-face, multiple specialisations</p><p>ESLSCA — 18-24 months, blended, Digital Transformation &amp; Fintech only</p><p>100% coverage can be authorised upon exceptional LOB CEO approval</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-11" class="policy">
+      <div class="policy__index">11 / 13</div>
+      <h2 class="policy__title">Raya Resourcing Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> January 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Permanent Employees</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Define a transparent, efficient, and equitable recruitment and selection process across Raya Holding and its subsidiaries, ensuring alignment with business strategy and Raya&#x27;s core values.</p></div><div class="card-left"><h3 class="card__heading">RAYA&#x27;S RECRUITMENT PROMISE</h3><p>Diversity, Equity &amp; Inclusion — equal opportunity, zero discrimination</p><p>Transparency — clear process with timely candidate feedback</p><p>Confidentiality — candidate data handled securely</p><p>Consistency — approved HR process, templates and tools followed</p><p>Fairness — objective, bias-free evaluation at every stage</p><p>Candidate Experience — exceptional experience throughout</p></div><div class="card-left"><h3 class="card__heading">SOURCING GUIDELINES</h3><p>All vacancies posted internally first, then Raya Careers Portal &amp; LinkedIn</p><p>No gender, university, or compensation details in job announcements</p><p>LOB HRs manage sourcing channels; Corporate HR supports LinkedIn postings</p></div></div>
+        <div class="col-right">
+          <div class="right-header">RECRUITMENT PROCESS &amp; ROLES</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Recruitment Process Steps</h4><p>Workforce Planning: annual headcount review with department heads at year-end</p><p>Sourcing: internal first, then Careers Portal, LinkedIn &amp; external platforms</p><p>Selection: Phone Screen -&gt; HR CBI -&gt; Technical -&gt; HOD -&gt; CEO (senior roles)</p><p>Offering: Rewards designs package; offer subject to medical clearance</p><p>Onboarding: presentation, office tour, setup + Raya Verse digital orientation</p></div><div class="card-right"><h4 class="card__heading">Selection Interview Stages</h4><p>Phone Screening: HR validates qualifications, experience &amp; salary expectations</p><p>HR Interview: Competency-Based Interview (CBI) for values &amp; behavioural fit</p><p>Technical Interview: hiring manager assesses skills &amp; problem-solving</p><p>HOD Interview: alignment with team objectives &amp; departmental culture</p><p>CEO Interview: required for certain grades or specific cases</p></div><div class="card-right"><h4 class="card__heading">Roles &amp; Responsibilities</h4><p>LOB HR Recruiter: sourcing, screening, scheduling &amp; candidate communication</p><p>Hiring Manager: technical interviews &amp; role-specific evaluation</p><p>HOD: shortlist approval &amp; department alignment</p><p>HR Heads: new headcount &amp; high Compa Ratio approval; senior candidate review</p><p>Rewards Manager: package design per compensation structure &amp; market benchmarks</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-12" class="policy">
+      <div class="policy__index">12 / 13</div>
+      <h2 class="policy__title">Travel and Transportation Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> March 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> All Permanent &amp; On-Project Employees</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>Provide a clear, fair, and transparent framework for all business-related travel and transportation, ensuring fiscal responsibility, employee safety, and operational excellence.</p></div><div class="card-left"><h3 class="card__heading">DOMESTIC TRAVEL — KEY RULES</h3><p>Accommodation, breakfast, airfare &amp; airport transport covered by Raya</p><p>Per-diem rates: EGP 300 (Tech/Clerical) | EGP 400 (G6-G11) | EGP 500 (G12) | EGP 600 (G13+)</p><p>Hotel: 3-star double (lower grades) up to 5-star single room (G17+)</p><p>Domestic flights (G4-G12) require Portfolio Company CEO approval</p><p>Travel outside Greater Cairo must be by 1st-class public transport</p></div><div class="card-left"><h3 class="card__heading">GENERAL RULES</h3><p>Only contracted travel agencies used for airline &amp; hotel bookings</p><p>All travel requests submitted via Oracle system before travel start date</p><p>Trip duration limit: 10 days (extensions require CEO approval)</p><p>Travel &amp; return days counted as half-days in per-diem calculation</p><p>Alcohol covered only in client/customer business meetings at reasonable cost</p><p>No per-diem or travel expenses paid after travel date</p></div></div>
+        <div class="col-right">
+          <div class="right-header">ALLOWANCES &amp; ELIGIBILITY BY GRADE</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">International Travel — Key Rules</h4><p>Per-diem: USD 50 (Tech/Clerical) | USD 60 (G6-G11) | USD 70 (G12) | USD 80 (G13+)</p><p>Air tickets: Economy (up to G14) | Business class (G15+)</p><p>Hotels worldwide: 3-star (lower) to 4-star (G13+); Middle East &amp; Africa: up to 5-star (G15+)</p><p>Laundry reimbursement: travel &gt; 7 days — max USD 50/week</p><p>Car rental eligible for trips &gt; 7 days via approved agency (CEO approval if &lt; 7 days)</p><p>US trips require special Portfolio Company CEO approval</p><p>Mobile roaming: EGP 240/day max EGP 1,200/trip (G15+); EGP 120/day max EGP 600/trip (G12-G14)</p></div><div class="card-right"><h4 class="card__heading">Remote Area Allowance</h4><p>Paid for days worked at Raya premises in Sadat City or Ain Sokhna</p><p>Maximum 22 working days per month</p><p>Calculated as: 5 EGP/KM x 22 days x 140 KM + Toll Fee</p><p>Covers fuel, toll fees &amp; related expenses (personal car only)</p></div><div class="card-right"><h4 class="card__heading">Oracle — Travel Request Process</h4><p>Submit form via Oracle: Me -&gt; Time &amp; Absences -&gt; Add Absence</p><p>Select type: Business Travel Local / International / Business Mission</p><p>HR &amp; department manager approve the request before travel</p><p>Travel administrator arranges bookings via contracted travel agency</p><p>Finance pays per-diem and invoices only upon full prior approval</p><p>Upon return: HR reviews documents &amp; settles payment</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-13" class="policy">
+      <div class="policy__index">13 / 13</div>
+      <h2 class="policy__title">Long-Term Incentive Plan (LTIP) Policy</h2>
+      <div class="policy__meta"><span class="meta-badge"><strong>Reviewed:</strong> May 2026</span><span class="meta-badge"><strong>Approved by:</strong> Raya Holding Group HR</span><span class="meta-badge"><strong>Applies to:</strong> Critical Roles &amp; Senior Permanent Employees</span></div>
+      <hr class="policy__divider">
+      <div class="policy__grid">
+        <div class="col-left"><div class="card-left"><h3 class="card__heading">PURPOSE</h3><p>A cash-bonus retention tool for critical roles and the executive team, aligning employee interests with Raya&#x27;s long-term business goals and performance.</p></div><div class="card-left"><h3 class="card__heading">ELIGIBILITY &amp; PROGRAMME STRUCTURE</h3><p>All permanent Raya PC employees in critical roles or senior grades</p><p>Selection by PC HR; final approval by Raya Holding CEO</p><p>Programme activates only after signing NDA &amp; Non-Compete Agreement (2 years)</p><p>Duration: 3 years per scheme; value per year: up to 3 months of total package salary</p><p>Total value: up to 9 months (base = January Year 1 total package — fixed for all 3 years)</p><p>One scheme every 3 years; new scheme starts after previous ends</p></div><div class="card-left"><h3 class="card__heading">OPERATING PROCEDURE</h3><p>PC HR submits nominations list to Corporate Total Rewards for revision</p><p>Corporate Total Rewards shares plan with Raya Holding CEO for approval</p><p>Employee signs NDA &amp; Non-Compete Agreement</p><p>PC CEO signs LTIP Letter with each beneficiary</p><p>PC HR tracks payment dates; PC Finance budgets cash annually</p><p>Any exceptions require Group CHRO approval</p></div></div>
+        <div class="col-right">
+          <div class="right-header">PAYMENT SCHEDULE &amp; CONDITIONS</div>
+          <div class="right-grid right-grid--cols1"><div class="card-right"><h4 class="card__heading">Cash-Bonus Payment Schedule</h4><p>Year 1 (Jan 2026 start -&gt; Jan 2027 payment): 25% of total programme value</p><p>Year 2 (Jan 2027 start -&gt; Jan 2028 payment): 25% of total programme value</p><p>Year 3 (Jan 2028 start -&gt; Jan 2029 payment): 50% of total programme value</p><p>Example — EGP 10,000/month: Total = EGP 90,000 | Yr 1 &amp; 2 = EGP 22,500 each | Yr 3 = EGP 45,000</p></div><div class="card-right"><h4 class="card__heading">Key Conditions to Benefit</h4><p>Annual PA score: minimum 4 (Occasional Outstanding Performance)</p><p>Score of 3 (Meets Expectations): eligible at PC CEO&#x27;s discretion</p><p>Programme void if prior to payment date: Termination, Resignation, Conviction, or Suspension</p><p>Cannot be combined with other retention programmes (e.g. TRP, EOS Letter)</p><p>All payments subject to applicable income tax &amp; statutory deductions</p></div><div class="card-right"><h4 class="card__heading">Financing &amp; Tax</h4><p>Every Portfolio Company finances its own LTIPs from the PC budget</p><p>PC HR sends deserved amounts to payroll team for HRIS processing</p><p>All compensation subject to income tax, payroll tax &amp; legally required deductions</p><p>Selection &amp; Raya Holding approval completed each December for January start</p></div></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Raya Information Technology &middot; HR Policy Reference
+  </footer>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+  const filterInput = document.getElementById('navFilter');
+  filterInput.addEventListener('input', () => {
+    const q = filterInput.value.trim().toLowerCase();
+    document.querySelectorAll('.nav-link').forEach(a => {
+      const txt = a.textContent.toLowerCase();
+      a.style.display = txt.includes(q) ? 'flex' : 'none';
+    });
+  });
+
+  const links = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('.policy'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        links.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
